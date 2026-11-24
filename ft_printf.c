@@ -6,52 +6,45 @@
 /*   By: moabdess <moabdess@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:43:36 by moabdess          #+#    #+#             */
-/*   Updated: 2026/11/24 18:25:38 by moabdess         ###   ########.fr       */
+/*   Updated: 2026/11/24 18:57:03 by moabdess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putchar(char c)
+int	ft_putstr(char *str, int len)
 {
-	return (write(1, &c, 1));
-}
-
-int	ft_putstr(char *str)
-{
-	int	i;
-
 	if (!str)
 		return (write(1, "(null)", 6));
-	i = -1;
-	while (str[++i])
-		ft_putchar(str[i]);
-	return (i);
+	if (len < 0)
+	{
+		len = 0;
+		while (str[len])
+			++len;
+	}
+	return (write(1, str, len));
 }
 
 int	ft_putnbr(int n)
 {
-	int	i;
+	int		i;
+	char	c;
 
 	i = 0;
 	if (n == -2147483648)
-	{
-		i += ft_putchar('-');
-		i += ft_putchar('2');
-		i += ft_putnbr(147483648);
-	}
+		return (ft_putstr("-2147483648", 11));
 	else if (n < 0)
 	{
-		i += ft_putchar('-');
+		i += ft_putstr("-", 1);
 		i += ft_putnbr(n * -1);
 	}
-	else if (n > 9)
+	else
 	{
-		i += ft_putnbr(n / 10);
-		i += ft_putnbr(n % 10);
+		if (n > 9)
+			i += ft_putnbr(n / 10);
+		c = '0' + n % 10;
+		i += ft_putstr(&c, 1);
 	}
-	else if (n <= 9 && n >= 0)
-		i += ft_putchar('0' + n);
 	return (i);
 }
 
@@ -64,11 +57,11 @@ int	ft_putnbr_base(unsigned long nbr, char *base, int p)
 	{
 		if (nbr)
 		{
-			ft_putstr("0x");
-			return (ft_putnbr_base(p, "0123456789abcdef", 0) + 2);
+			ft_putstr("0x", 2);
+			return (ft_putnbr_base(nbr, "0123456789abcdef", 0) + 2);
 		}
 		else
-			return (ft_putstr("(nil)"));
+			return (ft_putstr("(nil)", 5));
 	}
 	len = 0;
 	base_len = 0;
@@ -76,16 +69,21 @@ int	ft_putnbr_base(unsigned long nbr, char *base, int p)
 		++base_len;
 	if (nbr >= (unsigned long)base_len)
 		len += ft_putnbr_base(nbr / base_len, base, 0);
-	len += ft_putchar(base[nbr % base_len]);
+	len += ft_putstr(base + (nbr % base_len), 1);
 	return (len);
 }
 
 int	ft_putarg(char type, va_list args)
 {
+	char c;
+
 	if (type == 'c')
-		return (ft_putchar(va_arg(args, int)));
+	{
+		c = va_arg(args, int);
+		return (ft_putstr(&c, 1));
+	}
 	else if (type == 's')
-		return (ft_putstr(va_arg(args, char *)));
+		return (ft_putstr(va_arg(args, char *), -1));
 	else if (type == 'd' || type == 'i')
 		return (ft_putnbr(va_arg(args, int)));
 	else if (type == 'u')
@@ -101,7 +99,7 @@ int	ft_putarg(char type, va_list args)
 		return (ft_putnbr_base(va_arg(args, unsigned long),
 			"0123456789abcdef", 1));
 	else if (type == '%')
-		return (ft_putchar('%'));
+		return (ft_putstr("%", 1));
 	return (0);
 }
 
@@ -116,10 +114,10 @@ int	ft_printf(const char *format, ...)
 	va_start(args, format);
 	while (format[++i])
 	{
-		if (format[i] == '%')
+		if (format[i] == '%' && format[i + 1])
 			len += ft_putarg(format[i++ + 1], args);
 		else
-			len += ft_putchar(format[i]);
+			len += ft_putstr((char *)&format[i], 1);
 	}
 	va_end(args);
 	return (len);
