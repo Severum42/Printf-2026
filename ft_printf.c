@@ -6,7 +6,7 @@
 /*   By: moabdess <moabdess@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:43:36 by moabdess          #+#    #+#             */
-/*   Updated: 2026/11/24 17:36:24 by moabdess         ###   ########.fr       */
+/*   Updated: 2026/11/24 18:13:26 by moabdess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,48 +65,16 @@ int	ft_putnbr(int n)
 	return (i);
 }
 
-int	ft_putunsigned(unsigned int n)
-{
-	int	i;
-
-	i = 0;
-	if (n > 9)
-	{
-		i += ft_putunsigned(n / 10);
-		i += ft_putunsigned(n % 10);
-	}
-	else if (n <= 9 && n >= 0)
-		i += ft_putchar('0' + n);
-	return (i);
-}
-
 int	ft_putnbr_base(unsigned int nbr, char *base)
 {
 	int	len;
+	int	base_len;
 
 	len = 0;
-	if (nbr >= (unsigned int)ft_strlen(base))
-	{
-		len += ft_putnbr_base(nbr / (unsigned int)ft_strlen(base), base);
-		len += ft_putnbr_base(nbr % (unsigned int)ft_strlen(base), base);
-	}
-	if (nbr >= 0 && nbr < (unsigned int)ft_strlen(base))
-		len += ft_putchar(base[nbr]);
-	return (len);
-}
-
-int	ft_putpointer(unsigned long nbr, char *base)
-{
-	int	len;
-
-	len = 0;
-	if (nbr >= (unsigned long)ft_strlen(base))
-	{
-		len += ft_putpointer(nbr / (unsigned long)ft_strlen(base), base);
-		len += ft_putpointer(nbr % (unsigned long)ft_strlen(base), base);
-	}
-	if (nbr >= 0 && nbr < (unsigned long)ft_strlen(base))
-		len += ft_putchar(base[nbr]);
+	base_len = ft_strlen(base);
+	if (nbr >= (unsigned long)base_len)
+		len += ft_putnbr_base(nbr / base_len, base);
+	len += ft_putchar(base[nbr % base_len]);
 	return (len);
 }
 
@@ -115,7 +83,7 @@ int	ft_printpointer(unsigned long p)
 	if (p)
 	{
 		ft_putstr("0x");
-		return (ft_putpointer(p, "0123456789abcdef") + 2);
+		return (ft_putnbr_base(p, "0123456789abcdef") + 2);
 	}
 	else
 		return (ft_putstr("(nil)"));
@@ -130,7 +98,8 @@ int	ft_putarg(char type, va_list args)
 	else if (type == 'd' || type == 'i')
 		return (ft_putnbr(va_arg(args, int)));
 	else if (type == 'u')
-		return (ft_putunsigned(va_arg(args, unsigned int)));
+		return (ft_putnbr_base(va_arg(args, unsigned int),
+			"0123456789"));
 	else if (type == 'x')
 		return (ft_putnbr_base(va_arg(args, unsigned int),
 			"0123456789abcdef"));
@@ -164,13 +133,16 @@ int	ft_printf(const char *format, ...)
 	return (len);
 }
 
-int	main()
-{
-	int	i = 42;
-	int	*p = &i;
+// int	main()
+// {
+// 	int	i = 42;
+// 	int	*p = &i;
 
-	ft_printf("a character : %c\na string : %s\na decimal : %d\n"
-		"an int : %i\nan unsigned int : %u\na lowercase hexadecimal : %x\n"
-		"an uppercase hexadecimal : %X\na pointer : %p\na percent sign : %%",
-		'F', "Hello", 42, -42, 4242, 42, 42, p);
-}
+// 	ft_printf("a character : %c\na string : %s\na decimal : %d\n"
+// 		"an int : %i\nan unsigned int : %u\na lowercase hexadecimal : %x\n"
+// 		"an uppercase hexadecimal : %X\na pointer : %p\na percent sign : %%",
+// 		'F', "Hello", 42, -42, 4242, 42, 42, p);
+// }
+
+//TEST(6, print(" %p %p ", LONG_MIN, LONG_MAX));
+//TEST(8, print(" %p %p ", ULONG_MAX, -ULONG_MAX));
