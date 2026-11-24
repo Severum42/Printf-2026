@@ -6,7 +6,7 @@
 /*   By: moabdess <moabdess@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:43:36 by moabdess          #+#    #+#             */
-/*   Updated: 2026/11/24 15:07:21 by moabdess         ###   ########.fr       */
+/*   Updated: 2026/11/24 17:36:24 by moabdess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	ft_strlen(char *str)
 {
 	int	i;
 
-	i = -1;
+	i = 0;
 	while (str[i])
 		++i;
 	return (i);
@@ -169,8 +169,8 @@ int	main()
 	int	i = 42;
 	int	*p = &i;
 
-	ft_printf("a character : %c\na string %s\na decimal %d\n"
-		"an int %i\nan unsigned int %u\na lowercase hexadecimal %x\n"
-		"an uppercase hexadecimal %X\na pointer %p\na percent sign %%",
-		 'F', "Hello", 42, -42, 4242, 422, 42, p);
+	ft_printf("a character : %c\na string : %s\na decimal : %d\n"
+		"an int : %i\nan unsigned int : %u\na lowercase hexadecimal : %x\n"
+		"an uppercase hexadecimal : %X\na pointer : %p\na percent sign : %%",
+		'F', "Hello", 42, -42, 4242, 42, 42, p);
 }
