@@ -6,7 +6,7 @@
 #    By: moabdess <moabdess@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/20 11:34:29 by moabdess          #+#    #+#              #
-#    Updated: 2026/11/24 14:15:31 by moabdess         ###   ########.fr        #
+#    Updated: 2026/11/24 14:19:42 by moabdess         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,13 +19,13 @@ SRCS = ft_printf.c
 
 OBJS = $(SRCS:.c=.o)
 
-.c.o:
-	cc $(FLAGS) -c $< -o $(<:.c=.o)
+all: $(NAME)
 
 $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
-all: $(NAME)
+%.o: %.c $(HEADER)
+	cc $(FLAGS) -c $< -o $@
 
 clean:
 	rm -rf $(OBJS)
