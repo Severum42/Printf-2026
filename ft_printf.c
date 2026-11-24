@@ -6,21 +6,11 @@
 /*   By: moabdess <moabdess@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:43:36 by moabdess          #+#    #+#             */
-/*   Updated: 2026/11/24 18:13:26 by moabdess         ###   ########.fr       */
+/*   Updated: 2026/11/24 18:25:38 by moabdess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
-int	ft_strlen(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-		++i;
-	return (i);
-}
 
 int	ft_putchar(char c)
 {
@@ -65,28 +55,29 @@ int	ft_putnbr(int n)
 	return (i);
 }
 
-int	ft_putnbr_base(unsigned int nbr, char *base)
+int	ft_putnbr_base(unsigned long nbr, char *base, int p)
 {
 	int	len;
 	int	base_len;
 
-	len = 0;
-	base_len = ft_strlen(base);
-	if (nbr >= (unsigned long)base_len)
-		len += ft_putnbr_base(nbr / base_len, base);
-	len += ft_putchar(base[nbr % base_len]);
-	return (len);
-}
-
-int	ft_printpointer(unsigned long p)
-{
 	if (p)
 	{
-		ft_putstr("0x");
-		return (ft_putnbr_base(p, "0123456789abcdef") + 2);
+		if (nbr)
+		{
+			ft_putstr("0x");
+			return (ft_putnbr_base(p, "0123456789abcdef", 0) + 2);
+		}
+		else
+			return (ft_putstr("(nil)"));
 	}
-	else
-		return (ft_putstr("(nil)"));
+	len = 0;
+	base_len = 0;
+	while (base[base_len])
+		++base_len;
+	if (nbr >= (unsigned long)base_len)
+		len += ft_putnbr_base(nbr / base_len, base, 0);
+	len += ft_putchar(base[nbr % base_len]);
+	return (len);
 }
 
 int	ft_putarg(char type, va_list args)
@@ -99,15 +90,16 @@ int	ft_putarg(char type, va_list args)
 		return (ft_putnbr(va_arg(args, int)));
 	else if (type == 'u')
 		return (ft_putnbr_base(va_arg(args, unsigned int),
-			"0123456789"));
+			"0123456789", 0));
 	else if (type == 'x')
 		return (ft_putnbr_base(va_arg(args, unsigned int),
-			"0123456789abcdef"));
+			"0123456789abcdef", 0));
 	else if (type == 'X')
 		return (ft_putnbr_base(va_arg(args, unsigned int),
-			"0123456789ABCDEF"));
+			"0123456789ABCDEF", 0));
 	else if (type == 'p')
-		return (ft_printpointer(va_arg(args, unsigned long)));
+		return (ft_putnbr_base(va_arg(args, unsigned long),
+			"0123456789abcdef", 1));
 	else if (type == '%')
 		return (ft_putchar('%'));
 	return (0);
@@ -143,6 +135,3 @@ int	ft_printf(const char *format, ...)
 // 		"an uppercase hexadecimal : %X\na pointer : %p\na percent sign : %%",
 // 		'F', "Hello", 42, -42, 4242, 42, 42, p);
 // }
-
-//TEST(6, print(" %p %p ", LONG_MIN, LONG_MAX));
-//TEST(8, print(" %p %p ", ULONG_MAX, -ULONG_MAX));
