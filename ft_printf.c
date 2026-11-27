@@ -6,7 +6,7 @@
 /*   By: moabdess <moabdess@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:43:36 by moabdess          #+#    #+#             */
-/*   Updated: 2026/11/24 19:10:43 by moabdess         ###   ########.fr       */
+/*   Updated: 2026/11/27 13:17:05 by moabdess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,54 +16,29 @@ static	int	ft_putstr(char *str, int len)
 {
 	if (!str)
 		return (write(1, "(null)", 6));
-	if (len < 0)
-	{
-		len = 0;
+	if (len == 0)
 		while (str[len])
 			++len;
-	}
 	return (write(1, str, len));
 }
 
-static	int	ft_putnbr(int n)
-{
-	int		i;
-	char	c;
-
-	i = 0;
-	if (n == -2147483648)
-		return (ft_putstr("-2147483648", 11));
-	else if (n < 0)
-	{
-		i += ft_putstr("-", 1);
-		i += ft_putnbr(n * -1);
-	}
-	else
-	{
-		if (n > 9)
-			i += ft_putnbr(n / 10);
-		c = '0' + n % 10;
-		i += ft_putstr(&c, 1);
-	}
-	return (i);
-}
-
-static	int	ft_putnbr_base(unsigned long nbr, char *base, int p)
+static	int	ft_putnbr_base(unsigned long nbr, char *base, char type)
 {
 	int	len;
 	int	base_len;
 
-	if (p)
-	{
-		if (nbr)
-		{
-			ft_putstr("0x", 2);
-			return (ft_putnbr_base(nbr, "0123456789abcdef", 0) + 2);
-		}
-		else
-			return (ft_putstr("(nil)", 5));
-	}
 	len = 0;
+	if (type == 'p')
+	{
+		if (!nbr)
+			return (ft_putstr("(nil)", 5));
+		len = ft_putstr("0x", 2);
+	}
+	else if (type == 'd' && (long)nbr < 0)
+	{
+		len = ft_putstr("-", 1);
+		nbr = (long)nbr * -1;
+	}
 	base_len = 0;
 	while (base[base_len])
 		++base_len;
@@ -83,9 +58,9 @@ static	int	ft_putarg(char type, va_list args)
 		return (ft_putstr(&c, 1));
 	}
 	else if (type == 's')
-		return (ft_putstr(va_arg(args, char *), -1));
+		return (ft_putstr(va_arg(args, char *), 0));
 	else if (type == 'd' || type == 'i')
-		return (ft_putnbr(va_arg(args, int)));
+		return (ft_putnbr_base(va_arg(args, int), "0123456789", 'd'));
 	else if (type == 'u')
 		return (ft_putnbr_base(va_arg(args, unsigned int), "0123456789", 0));
 	else if (type == 'x')
@@ -96,7 +71,7 @@ static	int	ft_putarg(char type, va_list args)
 				"0123456789ABCDEF", 0));
 	else if (type == 'p')
 		return (ft_putnbr_base(va_arg(args, unsigned long),
-				"0123456789abcdef", 1));
+				"0123456789abcdef", 'p'));
 	else if (type == '%')
 		return (ft_putstr("%", 1));
 	return (0);
