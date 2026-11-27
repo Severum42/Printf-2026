@@ -37,6 +37,12 @@ deletes all created object files and the libftprintf.a library then recompiles t
 
 ## Resources
 
-- Manual pages of the Libc functions
+- Manual page of the printf function
+
 - The 42 Printf subject pdf
+
+- documentation of format identifiers *(was especially used when researching for the bonus part)* : https://www.lix.polytechnique.fr/~liberti/public/computing/prog/c/C/FUNCTIONS/format.html
+
+- printf wikipedia page *(detailed explanation of the flag outputs and the width field, very useful for the bonus part)* : https://en.wikipedia.org/wiki/Printf
+
 - **AI was not used in any part of this project**
