@@ -6,7 +6,7 @@
 /*   By: moabdess <moabdess@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:08:54 by moabdess          #+#    #+#             */
-/*   Updated: 2026/11/28 14:09:33 by moabdess         ###   ########.fr       */
+/*   Updated: 2026/11/28 17:27:54 by moabdess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,19 @@
 
 # include <unistd.h>
 # include <stdarg.h>
+
+typedef struct	s_flags
+{
+	int		minus;
+	int		zero;
+	int		point;
+	int		hash;
+	int		space;
+	int		plus;
+	int		width;
+	int		precision;
+	char	type;
+}	t_flags;
 
 int	ft_printf(const char *format, ...);
 
