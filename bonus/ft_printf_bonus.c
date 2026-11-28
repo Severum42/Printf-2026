@@ -6,7 +6,7 @@
 /*   By: moabdess <moabdess@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:09:01 by moabdess          #+#    #+#             */
-/*   Updated: 2026/11/28 18:27:51 by moabdess         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:34:06 by moabdess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,6 @@
 
 static	int	ft_putstr(char *str, int len)
 {
-	if (len == 0)
-		while (str[len])
-			++len;
 	return (write(1, str, len));
 }
 
@@ -119,7 +116,7 @@ static	int	ft_print_numerical(t_flags *flags, unsigned long nbr, char *base, cha
 		total += ft_putnbr_base(nbr, base);
 	if (flags->minus)
 		total += ft_add_padding(' ', flags->width - prefix_len - nb_zeros - digit_count);
-	return (total);		
+	return (total);
 }
 
 static	int	ft_print_int(t_flags *flags, int nbr)
@@ -185,7 +182,7 @@ static	int	ft_putarg(t_flags *flags, va_list args)
 	return (0);
 }
 
-static	int	ft_parse_flags(t_flags *flags, char *format, int i)
+static	int	ft_parse_flags(t_flags *flags, const char *format, int i)
 {
 	flags->minus = 0;
 	flags->zero = 0;
@@ -199,15 +196,15 @@ static	int	ft_parse_flags(t_flags *flags, char *format, int i)
 			|| format[i] == '#' || format[i] == '+' || format[i] == ' '))
 	{
 		if (format[i] == '-')
-			flags->minus = 0;
+			flags->minus = 1;
 		if (format[i] == '0')
-			flags->zero = 0;
+			flags->zero = 1;
 		if (format[i] == '#')
-			flags->hash = 0;
-		if (format[i] == '+')
-			flags->space = 0;
+			flags->hash = 1;
 		if (format[i] == ' ')
-			flags->plus = 0;
+			flags->space = 1;
+		if (format[i] == '+')
+			flags->plus = 1;
 	}
 	while (format[i] >= '0' && format[i] <= '9')
 		flags->width = flags->width * 10 + format[i++] - '0';
@@ -216,7 +213,7 @@ static	int	ft_parse_flags(t_flags *flags, char *format, int i)
 		flags->point = 1;
 		++i;
 		while (format[i] >= '0' && format[i] <= '9')
-		flags->precision = flags->precision * 10 + format[i++] - '0';
+			flags->precision = flags->precision * 10 + format[i++] - '0';
 	}
 	flags->type = format[i];
 	if (flags->minus)
