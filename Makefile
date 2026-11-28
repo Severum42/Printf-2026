@@ -6,7 +6,7 @@
 #    By: moabdess <moabdess@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/20 11:34:29 by moabdess          #+#    #+#              #
-#    Updated: 2026/11/28 14:01:03 by moabdess         ###   ########.fr        #
+#    Updated: 2026/11/28 14:11:47 by moabdess         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,11 +14,10 @@ NAME = libftprintf.a
 
 FLAGS = -Wall -Werror -Wextra -I.
 HEADER = ft_printf.h
-BONUS_HEADER = ft_printf_bonus.c
 
 SRCS = ft_printf.c
 
-BONUS_SRCS = ft_printf_bonus.c
+BONUS_SRCS = bonus/ft_printf_bonus.c bonus/ft_printf_utils_bonus.c
 
 OBJS = $(SRCS:.c=.o)
 
@@ -30,9 +29,10 @@ $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
 bonus: $(BONUS_OBJS)
+	rm -rf $(NAME)
 	ar rcs $(NAME) $(BONUS_OBJS)
 
-%.o: %.c $(HEADER) $(BONUS_HEADER)
+%.o: %.c $(HEADER)
 	cc $(FLAGS) -c $< -o $@
 
 clean:
