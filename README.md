@@ -2,6 +2,10 @@
 
 ## Description
 
+**ft_printf** is a project that requires us to recode the `printf` function of the C library.\
+It is prototyped as follows : `int ft_printf(const char *format, ...);`\
+It returns the number of characters printed and handles the following conversions : `%c` `%s` `%p` `%d` `%i` `%u` `%x` `%X` `%%`.\
+**Bonus** : the bonus version handles the flags `-` `0` `.` `#` `+` and `space` as well as the field width.
 
 ## Instructions
 
@@ -15,6 +19,11 @@ or
 make all
 ```
 creates the `libftprintf.a` static library at the root of the repository.
+
+```bash
+make bonus
+```
+creates the `libftprintf.a` static library with the bonus part included.
 
 ```bash
 make clean
@@ -31,9 +40,48 @@ make re
 ```
 deletes all created object files and the libftprintf.a library then recompiles the project.
 
+Compile your own `main` with the library like this :
+```bash
+cc -Wall -Werror -Wextra main.c libftprintf.a -I.
+```
+
 ## Chosen Algorithm
 
+For this project, we recieve the `format` string and have to parse it one character at a time using `va_list`, `va_start`, `va_arg` and `va_end` to print the given arguments.
+
+When `ft_printf` is called :
+- if the character is not a `%`, it is written with `write`.
+- if it is a `%`, the next character is the type and `ft_putarg` is called to assign the right function to print the corresponding argument.
+- For numbers `ft_putnbr_base` is called and for `%c` and `%s` we call `ft_putstr`
+- every `write` returns the number of characters printed, which are added together to get the final return value of ft_printf.
+
+### Bonus
+For the bonus part, the format is parsed before the print : `ft_parse_flags` reads the flags, then the width, then the precision (after the `.`) then the type, and stores everything in a structure `t_flags`.\
+Depending on the type :
+- `ft_print_numerical` handles numbers : it counts the number of digits, chooses the prefix (`-`, `+`, ` `, `0x`) depending on the flag and the given argument and how many zeros are needed, then prints the padding, the prefix, the zeros and the number in the right order (or with the padding after if `-` flag is present).
+- `ft_print_width` handles `%c` and `%s` padding.
+
 ## Data Structure
+
+The mandatory part does not use any structure, only the `va_list` used to go through the arguments.
+
+The bonus part uses a structure to store everything found while parsing the format string :
+
+```c
+typedef struct s_flags
+{
+ int minus;
+ int zero;
+ int point;
+ int hash;
+ int space;
+ int plus;
+ int width;
+ int precision;
+ char type;
+} t_flags;
+```
+Every flag is a boolean, `width` and `precision` store the numbers read in the format and `type` stores the type character after the %. The structure is reset with `assign_args` at the start of every call of `ft_parse_flags`.
 
 ## Resources
 
