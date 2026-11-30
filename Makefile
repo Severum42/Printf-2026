@@ -6,7 +6,7 @@
 #    By: moabdess <moabdess@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/20 11:34:29 by moabdess          #+#    #+#              #
-#    Updated: 2026/11/28 14:11:47 by moabdess         ###   ########.fr        #
+#    Updated: 2026/11/30 15:36:07 by moabdess         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,8 @@ HEADER = ft_printf.h
 
 SRCS = ft_printf.c
 
-BONUS_SRCS = bonus/ft_printf_bonus.c bonus/ft_printf_utils_bonus.c
+BONUS_SRCS = bonus/ft_printf_bonus.c bonus/ft_printf_utils_bonus.c \
+			bonus/print_args_bonus.c
 
 OBJS = $(SRCS:.c=.o)
 

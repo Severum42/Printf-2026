@@ -45,5 +45,8 @@ deletes all created object files and the libftprintf.a library then recompiles t
 
 - printf wikipedia page *(detailed explanation of the flag outputs and the width field, very useful for the bonus part)* : https://en.wikipedia.org/wiki/Printf
 
+- an online printf tester *(was useful to test the project specifically for the bonus part with it containing more than 750 tests for the bonus flags)* : https://github.com/Tripouille/printfTester
+
 - *Claude* was used to generate a list of all possible cases that need to be handled for the bonus flags.
+
 - **AI was not used in any part of this project except for the previously mentioned task which was for research only**
