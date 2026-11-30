@@ -4,8 +4,16 @@
 
 **ft_printf** is a project that requires us to recode the `printf` function of the C library.\
 It is prototyped as follows : `int ft_printf(const char *format, ...);`\
-It returns the number of characters printed and handles the following conversions : `%c` `%s` `%p` `%d` `%i` `%u` `%x` `%X` `%%`.\
+It returns the number of characters printed and handles the following conversions : `%c` `%s` `%d` `%i` `%u` `%x` `%X` `%p` `%%`.\
 **Bonus** : the bonus version handles the flags `-` `0` `.` `#` `+` and `space` as well as the field width.
+
+## Personal Challenge
+As a personal challenge, i aimed to write the whole madatory part of `ft_printf` with the least amount of functions possible.\
+The whole mandatory part fits in a **single file** under **100 lines of code** (including the 42 header) with only **4 functions**.
+
+To achieve this, i had to use some tricks and basically 2 functions handle all the conversions :
+- `ft_putstr` handles both `%c` and `%s`
+- `ft_putnbr_base` handles all the numerical values (`%d` `%i` `%u` `%x` `%X` `%p`)
 
 ## Instructions
 
@@ -53,7 +61,7 @@ When `ft_printf` is called :
 - if the character is not a `%`, it is written with `write`.
 - if it is a `%`, the next character is the type and `ft_putarg` is called to assign the right function to print the corresponding argument.
 - For numbers `ft_putnbr_base` is called and for `%c` and `%s` we call `ft_putstr`
-- every `write` returns the number of characters printed, which are added together to get the final return value of ft_printf.
+- every `write` returns the number of characters printed, which are added together to get the final return value of `ft_printf`.
 
 ### Bonus
 For the bonus part, the format is parsed before the print : `ft_parse_flags` reads the flags, then the width, then the precision (after the `.`) then the type, and stores everything in a structure `t_flags`.\
@@ -70,18 +78,18 @@ The bonus part uses a structure to store everything found while parsing the form
 ```c
 typedef struct s_flags
 {
- int minus;
- int zero;
- int point;
- int hash;
- int space;
- int plus;
- int width;
- int precision;
- char type;
-} t_flags;
+	int		minus;
+	int		zero;
+	int		point;
+	int		hash;
+	int		space;
+	int		plus;
+	int		width;
+	int		precision;
+	char	type;
+}	t_flags;
 ```
-Every flag is a boolean, `width` and `precision` store the numbers read in the format and `type` stores the type character after the %. The structure is reset with `assign_args` at the start of every call of `ft_parse_flags`.
+Every flag is a boolean, `width` and `precision` store the numbers read in the format and `type` stores the type character after the %. The structure is reset with `assign_args` at the start of every call of `ft_parse_flags` for every new argument.
 
 ## Resources
 
