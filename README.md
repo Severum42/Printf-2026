@@ -7,6 +7,8 @@ It is prototyped as follows : `int ft_printf(const char *format, ...);`\
 It returns the number of characters printed and handles the following conversions : `%c` `%s` `%d` `%i` `%u` `%x` `%X` `%p` `%%`.\
 **Bonus** : the bonus version handles the flags `-` `0` `.` `#` `+` and `space` as well as the field width.
 
+*This project recieved **outstanding project** during the 42 evaluation from all 3 evaluators*
+
 ## Personal Challenge
 As a personal challenge, i aimed to write the whole madatory part of `ft_printf` with the least amount of functions possible.\
 The whole mandatory part fits in a **single file** under **100 lines of code** (including the 42 header) with only **4 functions**.
